@@ -1,0 +1,43 @@
+<!--
+File: albumok.html
+Author: Ficsor Anett
+Copyright: 2026, Ficsor Anett
+Group: szoftE2
+Date: 2026-12-06
+Github: https://github.com/anettficsor/zeneialbum
+Licenc: MIT
+-->
+
+<h2>Zenei albumok toplistája</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Előadó</th>
+      <th>Album címe</th>
+      <th>Kiadás éve</th>
+      <th>Műfaj</th>
+      <th>Hossz (perc)</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (album of albumok; track album.cim; let i = $index) {
+      <tr>
+        <td>{{ i + 1 }}</td>
+        <td>{{ album.eloado }}</td>
+        <td>
+          {{ album.cim }}
+          @if (album.hossz > 50) {
+            <span class="dupla">Dupla album</span>
+          }
+        </td>
+        <td>{{ album.ev }}</td>
+        <td>{{ album.mufaj }}</td>
+        <td>{{ album.hossz }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<p class="osszes">Összesen: <strong>{{ osszesPerc }}</strong> perc zene</p>
